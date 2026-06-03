@@ -1,0 +1,44 @@
+# ============================================================
+# Agent Node 参数配置
+# ============================================================
+agent_node:
+  ros__parameters:
+    # --- 话题 ---
+    command_topic: /agent/command
+    status_topic: /agent/status
+    cmd_vel_topic: /cmd_vel/agent
+    detections_topic: /detections
+
+    # --- LLM 配置 (Mimo 2.5 API) ---
+    llm_backend: openai_compatible              # "openai_compatible" | "anthropic" | "local"
+    llm_model: mimo-v2.5
+    llm_base_url: https://api.xiaomimimo.com/v1
+    llm_api_key: ""                               # 设置环境变量 MIMO_API_KEY 代替明文填写
+    llm_temperature: 0.3
+    llm_max_tokens: 1024
+    llm_timeout: 30.0                           # HTTP 请求超时 (秒) — 多模态图片请求较慢
+
+    # --- 运动参数 ---
+    default_linear_speed: 0.3                   # 默认线速度 m/s
+    default_angular_speed: 0.5                  # 默认角速度 rad/s
+    move_duration_per_meter: 3.0                # 每米移动持续时间 (s)
+    rotate_duration_per_90deg: 2.4               # 每 90° 旋转持续时间 (s) — 需根据实际校准
+    move_timeout: 10.0                          # 移动超时 (s)
+
+    # --- 搜索参数 ---
+    search_angular_speed: 0.4                  # 搜索旋转速度 rad/s
+    search_scan_segment: 45.0                  # 每段扫描角度 (度)
+    search_segment_pause: 0.8                  # 每段停顿时间 (s) — 等待视觉检测
+    search_full_scan_timeout: 45.0             # 完整扫描超时 (s)
+
+    # --- 视觉伺服参数 ---
+    servo_kp_angular: 0.004                    # 水平偏移 P 增益 (rad/s per pixel)
+    servo_kp_linear: 0.002                     # 距离 P 增益 (m/s per area diff)
+    servo_target_bbox_area_ratio: 0.12         # 目标 bbox 面积占比（占图像面积比例）
+    servo_center_deadband: 25.0                  # 中心死区 (px), |error| < this → 不旋转
+    servo_stop_bbox_height: 200.0               # bbox 高度 > this → 停止靠近
+    servo_max_approach_speed: 0.25             # 最大接近速度 m/s
+    servo_max_turn_speed: 0.4                  # 最大转向速度 rad/s
+
+    # --- 防撞安全 ---
+    watchdog_timeout: 2.0                      # 控制无更新自动停止 (s)

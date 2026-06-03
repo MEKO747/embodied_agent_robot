@@ -1,0 +1,15 @@
+# ============================================================
+# Vision Node 参数配置 (轻量模式 — 场景理解交给 Mimo)
+# ============================================================
+vision_node:
+  ros__parameters:
+    camera_topic: /camera/image_raw/compressed
+    debug_image_topic: /vision/debug_image
+
+    # --- JPEG 编码 (发给 Mimo 用) ---
+    jpeg_quality: 75                        # JPEG 压缩质量 1-100
+    max_jpeg_bytes: 204800                  # 最大 JPEG 大小 200KB (控制 API 开销)
+
+    # --- 图像尺寸 ---
+    image_width: 640
+    image_height: 480
